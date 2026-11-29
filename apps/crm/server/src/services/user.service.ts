@@ -65,12 +65,12 @@ export class UserService {
   };
 
   blacklistToken = async (jti: UUID, exp: number) => {
-    await this.redisClient.set(`${jti}`, 'Blacklisted', { EXAT: exp });
+    await this.redisClient.set(`${jti}`, 'Blacklisted', { expiration: { type: 'EXAT', value: exp } });
   };
 
   blacklistAllRefreshTokens = async (tokens: { exp: number; jti: UUID }[]) => {
     for (const { exp, jti } of tokens) {
-      await this.redisClient.set(`${jti}`, 'Blacklisted', { EXAT: exp });
+      await this.redisClient.set(`${jti}`, 'Blacklisted', { expiration: { type: 'EXAT', value: exp } });
     }
   };
 
@@ -357,7 +357,7 @@ export class UserService {
       throw new BadRequestError({ logging: true, message: 'Invalid user credentials' });
     const { exp, jti } = rows[0];
 
-    await this.redisClient.set(`${jti}`, 'Blacklisted', { EXAT: exp });
+    await this.redisClient.set(`${jti}`, 'Blacklisted', { expiration: { type: 'EXAT', value: exp } });
     await this.blacklistToken(jti, exp);
   }
 

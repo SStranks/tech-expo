@@ -1,11 +1,11 @@
 import type { RenderOptions, RenderResult } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
+import type React from 'react';
 
 import type { ReduxRootState, ReduxStore, ThunkExtra } from './store';
 
 import { configureStore } from '@reduxjs/toolkit';
 import { render } from '@testing-library/react';
-import React from 'react';
 import { Provider } from 'react-redux';
 
 import { AxiosClient } from '@Lib/axios';
