@@ -298,6 +298,13 @@
       "matchPackageNames": ["@graphql-eslint/eslint-plugin"],
       "matchUpdateTypes": ["patch"],
       "enabled": true
+    },
+    {
+      "description": "Enable Argon2 patch updates for security",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["argon2"],
+      "matchUpdateTypes": ["patch"],
+      "enabled": true
     }
   ]
 }
