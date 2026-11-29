@@ -14,5 +14,5 @@ export const msString = () =>
         return false;
       }
     },
-    { message: 'Must be a valid ms string' }
+    { error: 'Must be a valid ms string' }
   );
