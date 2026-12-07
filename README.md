@@ -380,13 +380,13 @@ cd tech-expo/apps/crm/docker
 
 ###### PNPM
 
-- Version: 12.23.0 <!-- renovate: datasource=npm depName=pnpm --> as defined in [`package.json`](./package.json)
+- Version: 12.26.0 <!-- renovate: datasource=npm depName=pnpm --> as defined in [`package.json`](./package.json)
 - Install via:
 
 <!-- renovate: datasource=npm depName=pnpm -->
 
 ```bash
-curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.23.0 sh -
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.26.0 sh -
 ```
 
 - For further information and alternative installation options: [PNPM](https://pnpm.io/installation)
