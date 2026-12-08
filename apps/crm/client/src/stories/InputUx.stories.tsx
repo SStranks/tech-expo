@@ -1,6 +1,9 @@
 /* eslint-disable perfectionist/sort-objects */
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Decorator } from '@storybook/react-vite';
 
+import type { InputUXProps } from '@Components/react-hook-form/InputUx';
+
+import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 
 import Input from '@Components/react-hook-form/input/Input';
@@ -9,13 +12,21 @@ import { EMAIL_RULES } from '@Components/react-hook-form/validationRules';
 
 import { WithFormProvider } from './helpers/withFormProvider';
 
-interface InputUxStoryArgs extends React.ComponentProps<typeof InputUx> {
-  childrenArgs: React.ComponentProps<typeof Input>;
-}
+const withFormProvider: Decorator<InputUXProps> = (Story, { args }) => {
+  const { name, defaultValue } = args;
 
-type Story = StoryObj<typeof meta>;
+  return (
+    <WithFormProvider
+      key={String(defaultValue) + String(name)}
+      defaultValues={{ [name]: defaultValue }}
+      mode="onSubmit">
+      <Story />
+      <button type="submit" aria-label="submit form" />
+    </WithFormProvider>
+  );
+};
 
-const meta: Meta<InputUxStoryArgs> = {
+const meta = preview.type<{ args: { childrenArgs: React.ComponentProps<typeof Input> } }>().meta({
   title: 'Components/react-hook-form/InputUx',
   component: InputUx,
   args: {
@@ -51,18 +62,7 @@ const meta: Meta<InputUxStoryArgs> = {
         </div>
       );
     },
-    (Story, { args }) => {
-      const { name, defaultValue } = args;
-      return (
-        <WithFormProvider
-          key={String(defaultValue) + String(name)}
-          defaultValues={{ [args.name]: args.defaultValue }}
-          mode="onSubmit">
-          <Story />
-          <button type="submit" aria-label="submit form" />
-        </WithFormProvider>
-      );
-    },
+    withFormProvider,
   ],
   globals: { backgrounds: { value: 'default' } },
   render: ({ childrenArgs, ...args }) => {
@@ -72,9 +72,9 @@ const meta: Meta<InputUxStoryArgs> = {
       </InputUx>
     );
   },
-};
+});
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, args, step }) => {
     const emailInput = canvas.getByRole('textbox', { name: /email/i });
     const uxWrapper = canvas.getByLabelText(args.label).parentElement;
@@ -98,13 +98,13 @@ export const Default: Story = {
       await expect(uxWrapper).not.toHaveClass(/success/i);
     });
   },
-};
+});
 
-export const DefaultValue: Story = {
+export const DefaultValue = meta.story({
   args: { defaultValue: 'AdamSmith99@gmail.com' },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvas, userEvent, args, step }) => {
     const uxWrapper = canvas.getByLabelText(args.label).parentElement;
@@ -123,9 +123,9 @@ export const Disabled: Story = {
       await expect(uxWrapper).toHaveAttribute('inert');
     });
   },
-};
+});
 
-export const ErrorRequiredInput: Story = {
+export const ErrorRequiredInput = meta.story({
   name: 'Error: Required Input',
   play: async ({ canvas, userEvent, args, step }) => {
     const submitButton = canvas.getByRole('button');
@@ -141,9 +141,9 @@ export const ErrorRequiredInput: Story = {
       await expect(uxWrapper).toHaveClass(/error/i);
     });
   },
-};
+});
 
-export const ErrorInvalidPattern: Story = {
+export const ErrorInvalidPattern = meta.story({
   name: 'Error: Invalid Pattern',
   play: async ({ canvas, userEvent, args, step }) => {
     const emailInput = canvas.getByRole('textbox', { name: /email/i });
@@ -163,9 +163,9 @@ export const ErrorInvalidPattern: Story = {
       await expect(uxWrapper).toHaveClass(/error/i);
     });
   },
-};
+});
 
-export const ErrorToSucess: Story = {
+export const ErrorToSucess = meta.story({
   name: 'Resolve: Error to Success',
   play: async ({ canvas, userEvent, args, step }) => {
     const emailInput = canvas.getByRole('textbox', { name: /email/i });
@@ -185,9 +185,9 @@ export const ErrorToSucess: Story = {
       await expect(uxWrapper).toHaveClass(/success/i);
     });
   },
-};
+});
 
-export const SuccessState: Story = {
+export const SuccessState = meta.story({
   play: async ({ canvas, userEvent, args, step }) => {
     const emailInput = canvas.getByRole('textbox', { name: /email/i });
     const submitButton = canvas.getByRole('button');
@@ -203,9 +203,9 @@ export const SuccessState: Story = {
       await expect(uxWrapper).toHaveClass(/success/i);
     });
   },
-};
+});
 
-export const FocusedState: Story = {
+export const FocusedState = meta.story({
   name: 'Focused Input',
   play: async ({ canvas, userEvent, step }) => {
     const emailInput = canvas.getByRole('textbox', { name: /email/i });
@@ -215,9 +215,9 @@ export const FocusedState: Story = {
       await expect(emailInput).toHaveFocus();
     });
   },
-};
+});
 
-export const A11yTest: Story = {
+export const A11yTest = meta.story({
   name: 'Accessible Name',
   args: {
     label: 'Email Address',
@@ -228,10 +228,8 @@ export const A11yTest: Story = {
       await expect(emailInput).toHaveAccessibleName(args.label);
     });
   },
-};
+});
 
-export const DarkTheme: Story = {
+export const DarkTheme = meta.story({
   globals: { theme: 'dark' },
-};
-
-export default meta;
+});

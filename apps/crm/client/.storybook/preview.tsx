@@ -1,6 +1,5 @@
-/* eslint-disable storybook/story-exports */
-import type { Preview } from '@storybook/react-vite';
-
+import addonA11y from '@storybook/addon-a11y';
+import { definePreview } from '@storybook/react-vite';
 import { withTanStackRouter } from 'storybook-addon-tanstack-router';
 
 import ThemeToggleDecorator from './helpers/ThemeToggleDecorator';
@@ -11,11 +10,19 @@ import SCSS_Exports from '@Sass/_exports.module.scss';
 
 const { storybook_background_dark, storybook_background_light } = SCSS_Exports;
 
-const preview = {
+const initialGlobals = {
+  theme: 'light' as 'light' | 'dark',
+  themeBg: {
+    dark: storybook_background_dark,
+    light: storybook_background_light,
+  },
+};
+
+const preview = definePreview({
+  addons: [addonA11y()],
   decorators: [ThemeToggleDecorator, withTanStackRouter],
   globalTypes: {
     theme: {
-      defaultValue: 'light',
       description: 'Global theme for components',
       name: 'Theme',
       toolbar: {
@@ -28,16 +35,11 @@ const preview = {
       },
     },
     themeBg: {
-      defaultValue: {
-        dark: storybook_background_dark,
-        light: storybook_background_light,
-      },
       description: 'Global background color for ThemeToggle',
-      items: [{ title: 'light' }, { title: 'dark' }],
       name: 'Theme Background',
     },
   },
-  initialGlobals: { theme: 'light', themeBg: { dark: storybook_background_dark, light: storybook_background_light } },
+  initialGlobals,
   parameters: {
     ally: {
       config: {},
@@ -56,7 +58,7 @@ const preview = {
       },
     },
   },
-} satisfies Preview;
+});
 
-export type StorybookGlobals = typeof preview.initialGlobals;
+export type StorybookGlobals = typeof initialGlobals;
 export default preview;
