@@ -31,7 +31,7 @@ const screenReaderText = (passwordScore: Score | null) => {
   return false;
 };
 
-type Props<T extends FieldValues> = {
+export type InputPasswordStrengthProps<T extends FieldValues> = {
   defaultValue: string | undefined;
   label: string;
   name: Path<T>;
@@ -39,7 +39,7 @@ type Props<T extends FieldValues> = {
 };
 
 // TODO:  Style and reformat password information text
-function InputPasswordStrength<T extends FieldValues>(props: Props<T>): React.JSX.Element {
+function InputPasswordStrength<T extends FieldValues>(props: InputPasswordStrengthProps<T>): React.JSX.Element {
   const { defaultValue, label, name, reveal } = props;
   const { control } = useFormContext<T>();
   const [passwordReveal, setPasswordReveal] = useState<boolean>(reveal);

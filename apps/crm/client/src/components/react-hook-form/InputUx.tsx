@@ -7,7 +7,7 @@ import { useFormContext, useFormState } from 'react-hook-form';
 
 import styles from './InputUX.module.scss';
 
-interface Props extends HTMLAttributes<HTMLDivElement> {
+export interface InputUXProps extends HTMLAttributes<HTMLDivElement> {
   id: string;
   disabled: boolean;
   label: string;
@@ -17,7 +17,7 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
 }
 
 // Wrapper: UX presentation for state of input; valid, invalid, focused, disabled, etc
-function InputUx(props: PropsWithChildren<Props>): React.JSX.Element {
+function InputUx(props: PropsWithChildren<InputUXProps>): React.JSX.Element {
   const { children, disabled, id, label, name, rules, ...rest } = props;
   const { control, formState, getFieldState } = useFormContext();
   const { isSubmitted } = useFormState({ control, name });

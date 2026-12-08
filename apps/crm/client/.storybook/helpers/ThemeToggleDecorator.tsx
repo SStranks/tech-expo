@@ -1,9 +1,9 @@
-import type { Decorator } from '@storybook/react-webpack5';
+import type { Decorator } from '@storybook/react-vite';
 
 import type { StorybookGlobals } from '../preview';
 
 import { useEffect } from 'react';
-import { useGlobals } from 'storybook/internal/preview-api';
+import { useGlobals } from 'storybook/preview-api';
 
 import { ThemeToggle } from './ThemeToggle';
 
@@ -14,8 +14,8 @@ const body = document.querySelector('body') ?? document.documentElement;
 body.classList.add(styles['Storybook-ThemeToggle']);
 
 const ThemeToggleDecorator: Decorator = (Story, context) => {
-  const [globals, updateGlobals] = useGlobals();
-  const { theme, themeBg } = globals as StorybookGlobals;
+  const [, updateGlobals] = useGlobals();
+  const { theme, themeBg } = context.globals as StorybookGlobals;
 
   useEffect(() => {
     // user switches light/dark theme toggle

@@ -1,17 +1,30 @@
 /* eslint-disable perfectionist/sort-objects */
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Decorator } from '@storybook/react-vite';
 
+import type { InputPasswordStrengthProps } from '@Components/react-hook-form/input-password/InputPasswordStrength';
+
+import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 
 import InputPasswordStrength from '@Components/react-hook-form/input-password/InputPasswordStrength';
 
 import { WithFormProvider } from './helpers/withFormProvider';
 
-type Story = StoryObj<typeof meta>;
+const withFormProvider: Decorator<InputPasswordStrengthProps<{ newPassword: string }>> = (Story, { args }) => {
+  const { name, defaultValue } = args;
 
-type InputPasswordStrengthArgs = typeof InputPasswordStrength;
+  return (
+    <WithFormProvider
+      key={String(defaultValue) + String(name)}
+      defaultValues={{ [name]: defaultValue }}
+      mode="onSubmit">
+      <Story />
+      <button type="submit" aria-label="submit form" />
+    </WithFormProvider>
+  );
+};
 
-const meta: Meta<InputPasswordStrengthArgs> = {
+const meta = preview.meta({
   title: 'Components/react-hook-form/InputPasswordStrength',
   component: InputPasswordStrength,
   args: {
@@ -35,26 +48,15 @@ const meta: Meta<InputPasswordStrengthArgs> = {
         </div>
       );
     },
-    (Story, { args }) => {
-      const { name, defaultValue } = args;
-      return (
-        <WithFormProvider
-          key={String(defaultValue) + String(name)}
-          defaultValues={{ [args.name]: args.defaultValue }}
-          mode="onSubmit">
-          <Story />
-          <button type="submit" aria-label="submit form" />
-        </WithFormProvider>
-      );
-    },
+    withFormProvider,
   ],
   globals: { backgrounds: { value: 'default' } },
   render: ({ ...args }) => {
     return <InputPasswordStrength {...args} />;
   },
-};
+});
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, args, step }) => {
     const component = canvas.getByLabelText(args.label).parentElement;
 
@@ -63,6 +65,4 @@ export const Default: Story = {
       await expect(component).toBeInTheDocument();
     });
   },
-};
-
-export default meta;
+});
