@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["src/**/*", "global.d.ts"],
+  "include": ["src/**/*", "global.d.ts", ".storybook/preview.tsx"],
   "exclude": [
     "node_modules",
     "dist",

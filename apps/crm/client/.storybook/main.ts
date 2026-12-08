@@ -1,7 +1,6 @@
-/* eslint-disable storybook/story-exports */
 /* eslint-disable perfectionist/sort-objects */
-import type { StorybookConfig } from '@storybook/react-vite';
 
+import { defineMain } from '@storybook/react-vite/node';
 import { mergeConfig } from 'vite';
 
 import fs from 'node:fs';
@@ -11,7 +10,7 @@ import url from 'node:url';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, '../public');
 
-const config: StorybookConfig = {
+const config = defineMain({
   framework: '@storybook/react-vite',
   stories: ['../src/stories/*.mdx', '../src/stories/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
@@ -54,6 +53,6 @@ const config: StorybookConfig = {
       },
     });
   },
-};
+});
 
 export default config;
