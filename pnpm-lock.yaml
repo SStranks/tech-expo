@@ -306,7 +306,7 @@ importers:
     dependencies:
       '@apollo/client':
         specifier: ^4.2.0
-        version: 4.3.0(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rxjs@7.8.2)
+        version: 4.3.0(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rxjs@7.8.2)
       '@atlaskit/pragmatic-drag-and-drop':
         specifier: ^4.0.0
         version: 4.0.0
@@ -400,7 +400,7 @@ importers:
     devDependencies:
       '@0no-co/graphqlsp':
         specifier: ^1.15.0
-        version: 1.18.0(graphql@17.1.0)(typescript@6.0.3)
+        version: 1.19.0(graphql@17.1.0)(typescript@6.0.3)
       '@apps/crm-shared':
         specifier: workspace:*
         version: link:../shared
@@ -754,7 +754,7 @@ importers:
         version: 2.0.0(graphql@17.1.0)
       graphql-ws:
         specifier: ^6.1.0
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.5.0(graphql@17.1.0)(ws@8.23.1)
       helmet:
         specifier: ^8.3.0
         version: 8.3.0
@@ -1262,11 +1262,11 @@ packages:
       graphql:
         optional: true
 
-  '@0no-co/graphqlsp@1.18.0':
-    resolution: {integrity: sha512-A6ZId4J6l4KxN5ZtTFZaPtZcU0ikx9mB3kTzEVP3ui5c8srtPA1cGXqjhHFBsKt1ZP839RIHy//LrZMmbE4VAw==}
+  '@0no-co/graphqlsp@1.19.0':
+    resolution: {integrity: sha512-O/NnwSzxUANS2uw9E5BER5SSlns9ogREhn/bIKnDshIzjqyFj+42PpUd6ZomgXLwDdDjbx7o8SueIETkbhCKNg==}
     peerDependencies:
       graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
-      typescript: ^5.0.0 || ^6.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.1.0-0
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
@@ -8428,8 +8428,8 @@ packages:
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  graphql-ws@6.4.3:
-    resolution: {integrity: sha512-wdnv6+iQF0U3rPeaoCALqyFHLE7zansTAqBnsrbwyzgj/Iu0kaglAsA8k3nGDHu9AmeGOQI3uH6C+ojz3DO9AA==}
+  graphql-ws@6.5.0:
+    resolution: {integrity: sha512-VfRzD/1Nq2cw36V/N/ZTDh8htDCiz68fNTqCCEFeC98yox2BoCUePL4LjtXHSh/MwHeKyg9enm5N7V4zfZ4FQg==}
     engines: {node: '>=20'}
     peerDependencies:
       '@fastify/websocket': ^10 || ^11
@@ -13378,7 +13378,7 @@ snapshots:
     optionalDependencies:
       graphql: 17.1.0
 
-  '@0no-co/graphqlsp@1.18.0(graphql@17.1.0)(typescript@6.0.3)':
+  '@0no-co/graphqlsp@1.19.0(graphql@17.1.0)(typescript@6.0.3)':
     dependencies:
       '@gql.tada/internal': 1.2.1(graphql@17.1.0)(typescript@6.0.3)
       graphql: 17.1.0
@@ -13390,7 +13390,7 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  '@apollo/client@4.3.0(graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rxjs@7.8.2)':
+  '@apollo/client@4.3.0(graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.1))(graphql@17.1.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rxjs@7.8.2)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@wry/caches': 1.0.1
@@ -13402,7 +13402,7 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
     optionalDependencies:
-      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+      graphql-ws: 6.5.0(graphql@17.1.0)(ws@8.23.1)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
@@ -15571,7 +15571,7 @@ snapshots:
       '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/disposablestack': 0.0.6
       graphql: 17.1.0
-      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+      graphql-ws: 6.5.0(graphql@17.1.0)(ws@8.23.1)
       isows: 1.0.8(ws@8.23.1)
       tslib: 2.9.1
       ws: 8.23.1
@@ -21807,7 +21807,7 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.9.1
 
-  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1):
+  graphql-ws@6.5.0(graphql@17.1.0)(ws@8.23.1):
     dependencies:
       graphql: 17.1.0
     optionalDependencies:
