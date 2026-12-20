@@ -38,7 +38,7 @@
     // ====================================
 
     {
-      "matchManagers": ["npm", "dockerfile", "docker-compose"],
+      "matchManagers": ["npm", "nvm", "dockerfile", "docker-compose", "github-actions", "custom.regex"],
       "minimumReleaseAge": "5 days",
       "minimumReleaseAgeBehaviour": "timestamp-required"
     },
