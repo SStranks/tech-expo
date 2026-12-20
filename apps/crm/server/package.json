@@ -77,7 +77,7 @@
   },
   "dependencies": {
     "@apollo/server": "^5.4.0",
-    "@as-integrations/express5": "^1.1.2",
+    "@as-integrations/express5": "^2.0.0",
     "@dotenvx/dotenvx": "^2.6.0",
     "@escape.tech/graphql-armor": "^3.2.0",
     "@graphql-tools/load-files": "^8.0.0",
