@@ -8,8 +8,8 @@
   "type": "module",
   "main": ".secretlintrc.js",
   "devDependencies": {
-    "@secretlint/secretlint-rule-no-dotenv": "^14.0.0",
-    "@secretlint/secretlint-rule-no-homedir": "^14.0.0",
-    "@secretlint/secretlint-rule-no-k8s-kind-secret": "^14.0.0"
+    "@secretlint/secretlint-rule-no-dotenv": "^15.0.0",
+    "@secretlint/secretlint-rule-no-homedir": "^15.0.0",
+    "@secretlint/secretlint-rule-no-k8s-kind-secret": "^15.0.0"
   }
 }
