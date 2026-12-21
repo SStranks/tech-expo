@@ -40,7 +40,7 @@ services:
     user: node
 
   mongo:
-    image: mongo:8.3.7@sha256:a7f5aa200005611166adcec0192c2f11d0acc3bfd9d5eb68e1a998a990412e41
+    image: mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     command: [mongod, --auth, --quiet, --config, /etc/mongod.conf]
     profiles: [dev, mongo]
     restart: on-failure:3
