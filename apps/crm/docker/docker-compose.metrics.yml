@@ -3,7 +3,7 @@
 services:
   nginx-metrics:
     container_name: ${NGINX_METRICS_CONTAINER:?error}
-    image: nginx:1.31.3-alpine3.24@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752
+    image: nginx:1.31.11-alpine3.24@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: on-failure:3
     environment:
       NGINX_METRICS_DOCKER_PORT_HTTP: ${NGINX_METRICS_DOCKER_PORT_HTTP:?error}
@@ -34,7 +34,7 @@ services:
 
   prometheus:
     container_name: ${PROMETHEUS_CONTAINER:?error}
-    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --web.config.file=/etc/prometheus/auth.yml
@@ -74,7 +74,7 @@ services:
 
   grafana:
     container_name: ${GRAFANA_CONTAINER:?error}
-    image: grafana/grafana:13.1.1@sha256:7cb8c64c4d57a57e734073f3cc94620adb24a0acb929bd80ba9f14017e3a975b
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
     restart: on-failure:3
     depends_on:
       certs:
@@ -194,7 +194,7 @@ services:
 
   mongo-exporter:
     container_name: ${MONGO_EXPORTER_CONTAINER:?error}
-    image: percona/mongodb_exporter:0.55.0@sha256:97036738a551ced8134e4fb5e742df9dcac1a94a654b3a4cd9027c20ce59bb2a
+    image: percona/mongodb_exporter:0.56.0@sha256:2c74ea4e64550c152146f5c8abee2abe911ad4321b65a921e423c6716371675a
     command:
       - --no-discovering-mode
       - --collector.dbstats
@@ -226,7 +226,7 @@ services:
 
   redis-exporter:
     container_name: ${REDIS_EXPORTER_CONTAINER:?error}
-    image: oliver006/redis_exporter:v1.99.0@sha256:2c0cdc2452096b5af460d870e72fa6ee2ebb971780f443a616885685d2c0ebad
+    image: oliver006/redis_exporter:v1.100.0@sha256:726d1dfe7f19aba7118541081a4991e367f6e6fda012756ab3cea3a3a9852ea9
     restart: unless-stopped
     depends_on:
       redis:
