@@ -3,7 +3,7 @@ import type { Notification } from '@Data/MockData';
 import styles from './NotificationsList.module.scss';
 
 type Props = {
-  notifications: Notification[] | [];
+  notifications: Notification[];
 };
 
 // TODO:  Implement keyboard navigation - convert component/use 'cmdk'; pnpm add cmdk
