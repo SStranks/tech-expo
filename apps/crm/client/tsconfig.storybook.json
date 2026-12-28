@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["src/stories/**/*", "./.storybook/preview.ts", "global.d.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/private*.*",
+    "src/**/private/*",
+    "src/**/*.test.*",
+    "src/**/*.spec.*",
+    "src/tests/**/*",
+    "routeTree.gen.ts"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "allowImportingTsExtensions": false
+  },
+  "references": [{ "path": "./tsconfig.src.json" }]
+}
