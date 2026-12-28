@@ -58,7 +58,7 @@
     "@schedule-x/calendar": "^4.6.0",
     "@schedule-x/react": "^4.1.0",
     "@schedule-x/theme-default": "^4.6.0",
-    "@tanstack/react-router": "^1.170.6",
+    "@tanstack/react-router": "^1.172.0",
     "@tanstack/react-router-devtools": "^1.167.0",
     "@tanstack/react-store": "^0.11.1",
     "@tanstack/react-table": "^9.0.0",
